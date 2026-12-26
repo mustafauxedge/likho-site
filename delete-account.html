@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your লিখো (Likho) account</title>
+<meta name="description" content="Delete your লিখো (Likho) account and its associated data — with or without the app installed.">
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;
+       max-width:760px;margin:0 auto;padding:32px 20px 64px;line-height:1.65;color:#14213d;background:#fff}
+  h1{font-size:28px;line-height:1.25} h2{font-size:20px;margin-top:34px}
+  .meta{color:#5a6a85} .warn{background:#fff4e5;border:1px solid #f0c36d;
+       border-radius:12px;padding:14px 18px}
+  .card{border:1px solid #d9dee8;border-radius:12px;padding:18px;margin:16px 0}
+  label{display:block;font-weight:600;margin:12px 0 4px}
+  input[type=email],input[type=password],input[type=text]{width:100%;box-sizing:border-box;
+       padding:11px;border:1px solid #c3cad8;border-radius:9px;font:inherit}
+  button{margin-top:16px;padding:12px 20px;border:0;border-radius:9px;font:inherit;
+       font-weight:700;cursor:pointer;background:#b91c1c;color:#fff}
+  button:disabled{background:#d6dbe6;color:#5a6a85;cursor:not-allowed}
+  #msg{min-height:24px;margin-top:12px}
+  a{color:#4338ca}
+</style>
+</head>
+<body>
+<h1>Delete your লিখো (Likho) account</h1>
+<p class="meta">Developer: Mustafa Hussain · App: লিখো (Likho) ·
+Contact: <a href="mailto:mustafauxedge@gmail.com">mustafauxedge@gmail.com</a> ·
+<a href="privacy-policy.html">Privacy Policy</a></p>
+
+<p>You can also delete your account inside the app: Settings or Profile →
+Delete account. This page works whether or not the app is still installed.
+Deleting your
+account is <strong>permanent and cannot be undone</strong>. Signing out,
+deactivating, or uninstalling the app does not delete your account.</p>
+
+<div class="warn">
+<p><strong>Pro subscription:</strong> deleting your Likho account does
+<strong>not</strong> cancel a Google Play subscription. If you subscribed to
+Pro through Google Play, cancel it first in
+Google Play → Subscriptions, or you will keep being charged.</p>
+</div>
+
+<h2>Delete now (email + password accounts)</h2>
+<div class="card">
+  <p>Sign in with your Likho email and password to delete your account
+  immediately. Your password is sent over HTTPS to the Likho server only to
+  verify you; it is not stored by this page.</p>
+  <label for="email">Account email</label>
+  <input id="email" type="email" autocomplete="username" required>
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <label for="confirm">Type DELETE to confirm</label>
+  <input id="confirm" type="text" autocomplete="off" placeholder="DELETE">
+  <button id="deleteBtn" type="button">Delete my account permanently</button>
+  <p id="msg" role="status" aria-live="polite"></p>
+</div>
+<p><strong>Google-only account (no password)?</strong> Either set a password
+first — open Likho, use “Forgot password” with your account email, follow
+the emailed link — then use the form above; or use the email request below.</p>
+
+<h2>Delete by email</h2>
+<p>Email
+<a href="mailto:mustafauxedge@gmail.com?subject=Delete%20my%20Likho%20account">mustafauxedge@gmail.com</a>
+from the email address on your Likho account, with subject
+“Delete my Likho account”. We will verify the request, delete your account
+and associated data within 30 days, and confirm by email.</p>
+
+<h2>What is deleted</h2>
+<ul>
+  <li>Your account: name, email, profile picture URL, Google account ID,
+      and your password hash if you had one</li>
+  <li>Your plan (Free/Pro) status and any subscription-entitlement record
+      we hold</li>
+  <li>Usage counts and request-metadata logs tied to your account
+      (residual provider backup/security logs expire within 30 days)</li>
+  <li>Any unused email-verification / password-reset tokens</li>
+</ul>
+<p>Text and voice audio you sent for correction, translation or
+transcription were never stored by Likho, so there is nothing of that kind
+to delete. History results stored on your phone are removed by clearing
+history in the app or uninstalling it. Data processed by Google (Sign-In,
+Gemini API, Google Play) is subject to Google's retention and your Google
+account controls; purchase records Google must keep by law are retained by
+Google as required.</p>
+
+<script>
+(function () {
+  var btn = document.getElementById("deleteBtn");
+  var msg = document.getElementById("msg");
+  function show(text, ok) {
+    msg.textContent = text;
+    msg.style.color = ok ? "#15803d" : "#b91c1c";
+  }
+  btn.addEventListener("click", async function () {
+    var email = document.getElementById("email").value.trim();
+    var password = document.getElementById("password").value;
+    var confirm = document.getElementById("confirm").value.trim();
+    if (!email || !password) { show("Enter your account email and password.", false); return; }
+    if (confirm !== "DELETE") { show("Type DELETE in the confirmation box first.", false); return; }
+    btn.disabled = true;
+    show("Verifying…", true);
+    try {
+      var login = await fetch("https://likho-backend.mustafauxedge.workers.dev/v1/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, password: password })
+      });
+      var loginData = await login.json().catch(function () { return {}; });
+      if (!login.ok || !loginData.token) {
+        show("Sign-in failed — check your email and password. " +
+             "Google-only accounts: set a password via “Forgot password” first, or email us.", false);
+        btn.disabled = false;
+        return;
+      }
+      var del = await fetch("https://likho-backend.mustafauxedge.workers.dev/v1/me", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + loginData.token
+        },
+        body: JSON.stringify({ confirm: "DELETE" })
+      });
+      if (!del.ok) {
+        show("Deletion failed on the server — please email mustafauxedge@gmail.com instead.", false);
+        btn.disabled = false;
+        return;
+      }
+      document.getElementById("password").value = "";
+      show("Your Likho account and its data have been deleted. " +
+           "Remember to cancel any Google Play subscription separately.", true);
+    } catch (e) {
+      show("Could not reach the Likho server from this page. " +
+           "Please email mustafauxedge@gmail.com to request deletion.", false);
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

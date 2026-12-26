@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — লিখো (Likho)</title>
+<meta name="description" content="Privacy policy for লিখো (Likho): hosted account, free unlimited text, Pro voice-to-text. No API key needed.">
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;
+       max-width:760px;margin:0 auto;padding:32px 20px 64px;line-height:1.65;color:#14213d;background:#fff}
+  h1{font-size:28px;line-height:1.25} h2{font-size:20px;margin-top:34px}
+  table{border-collapse:collapse;width:100%;margin:12px 0}
+  td,th{border:1px solid #d9dee8;padding:8px 10px;text-align:left;vertical-align:top}
+  .meta{color:#5a6a85} .summary{background:#eef2ff;border:1px solid #c7d2fe;
+       border-radius:12px;padding:14px 18px}
+  a{color:#4338ca}
+</style>
+</head>
+<body>
+<h1>Privacy Policy — লিখো (Likho)</h1>
+<p class="meta">Last updated: 26 December 2026 · Developer: Mustafa Hussain ·
+Contact: <a href="mailto:mustafauxedge@gmail.com">mustafauxedge@gmail.com</a></p>
+
+<div class="summary">
+<p><strong>In short:</strong> Likho uses an account and our hosted server, so you
+never need your own API key. All text features (translate, grammar, rewrite,
+shorten) are free and unlimited. Voice-to-text (the mic) is a Pro feature.
+Text or audio is sent to our server — and on to Google's Gemini API — only
+when you tap an action or the mic, and we do not store that text or audio.
+We show no ads, sell no data, and use no tracking or analytics SDKs.</p>
+<p lang="bn"><strong>সংক্ষেপে:</strong> লিখোতে অ্যাকাউন্ট আর আমাদের সার্ভার ব্যবহার হয়,
+তাই আপনার নিজের API key লাগে না। সব লেখার feature (অনুবাদ, grammar, rewrite)
+সম্পূর্ণ free ও সীমাহীন; voice-to-text (mic) Pro feature। আপনি ট্যাপ করলেই কেবল
+লেখা বা audio আমাদের সার্ভারে যায়, আমরা তা জমা রাখি না।</p>
+</div>
+
+<p>Likho helps you fix grammar, translate Bangla ↔ English, rewrite text and
+turn speech into text, inside other apps and in Likho itself. This policy
+explains what data that involves, why, and how to delete it.</p>
+
+<h2>1. Your account</h2>
+<p>You sign in with <strong>Google</strong> and/or <strong>email + password</strong>
+(the same email address merges into one account). We store:</p>
+<ul>
+  <li>your email address, display name, and — for Google sign-in — your Google
+      account ID and profile-picture URL;</li>
+  <li>for email + password sign-in, a salted cryptographic hash of your
+      password (PBKDF2). We never store your password in plain text, and we
+      never receive or store your Google password;</li>
+  <li>whether your email is verified, your plan status (Free or Pro, and its
+      expiry if any), and usage counts (how many requests you make);</li>
+  <li>account timestamps (created, last sign-in) and a session-revocation
+      counter used to sign you out everywhere after a password reset.</li>
+</ul>
+<p>Email-verification and password-reset links are sent by email; only a hash
+of each single-use, expiring link token is stored.</p>
+
+<h2>2. Text you act on — free and unlimited</h2>
+<p>When you select text, or type in a chat/text box and tap লিখো or ⇄, or use
+the editor inside Likho and tap an action, <strong>that text</strong> is sent
+over HTTPS to Likho's server, which forwards it to the Google Gemini API to
+produce the correction, translation or rewrite, and returns the result to
+your phone. A per-request length limit applies; there is no daily limit on
+text requests.</p>
+<ul>
+  <li>Nothing is sent until you tap. Typing or selecting alone sends nothing.</li>
+  <li>We do <strong>not</strong> store the text you send or the result on our
+      server. It is processed to answer your request and then discarded.</li>
+  <li>Recent results shown in Likho's History tab are stored
+      <strong>only on your phone</strong>; you can delete individual items or
+      clear all history in the app. Uninstalling removes them.</li>
+  <li>Google's handling of data sent to the Gemini API is governed by
+      Google's API terms and privacy policy.</li>
+</ul>
+
+<h2>3. Voice input — Pro only</h2>
+<p>Voice-to-text is a Pro feature. On the Free plan, tapping the mic shows a
+Pro prompt and <strong>no recording happens</strong>. If you have Pro and tap
+the microphone, audio is recorded only while you record, then sent over HTTPS
+to Likho's server, which forwards it to the Google Gemini API to produce text
+(for example, speaking Bangla and receiving English text). We do not store
+the recording, on our server or on your phone. The microphone is never used
+unless you tap the mic, and Android asks for microphone permission first.</p>
+
+<h2>4. Accessibility Service</h2>
+<p>Likho uses the Android Accessibility Service for three things only:
+(1) detecting when you select text in an app, or start writing in a
+chat/text box, (2) showing the floating “লিখো | ⇄” button, and
+(3) replacing the selected text — or the whole box text while writing — when
+you tap. It acts only on your tap, does not read or collect other screen
+content, and does not work in password fields. Before it is enabled, Likho
+shows an in-app disclosure and asks for your consent. You can disable it
+anytime in Android Settings → Accessibility.</p>
+
+<h2>5. On your phone</h2>
+<p>Likho stores on your device: your session token (in app-private storage,
+encrypted with the Android Keystore where available), a cached copy of your
+profile (name, email, plan), your settings, and your History results.
+Signing out removes the session token and cached profile.</p>
+
+<h2>6. Operational logs</h2>
+<p>To run the service, prevent abuse, and watch costs, our server records
+request metadata: your user ID, date/time, action type (for example
+“translate” or “audio”), the model used, input/output character counts,
+token counts, success/failure status, and response time, plus a per-day
+request count. These logs <strong>never contain the text you sent or your
+audio</strong>, and our database does not store your IP address. Our hosting
+provider (Cloudflare) processes IP addresses and similar technical data to
+deliver and secure the service, under its own privacy policy.</p>
+<p>Request-metadata logs are deleted after <strong>30 days</strong> by a daily
+automatic purge. Per-day usage counts are kept while your account exists and
+are deleted with your account.</p>
+
+<h2>7. What we do not do</h2>
+<ul>
+  <li>No ads. No selling of personal data. No tracking or analytics SDKs.</li>
+  <li>We do not read your messages, contacts, photos, location or files.</li>
+  <li>We do not use your text or audio to train models.</li>
+</ul>
+
+<h2>8. Service providers</h2>
+<table>
+  <tr><th>Provider</th><th>Purpose</th><th>Data involved</th></tr>
+  <tr><td>Google (Sign-In)</td><td>Google sign-in</td>
+      <td>Name, email, profile picture, Google account ID</td></tr>
+  <tr><td>Cloudflare (Workers + D1)</td><td>Likho server + database hosting</td>
+      <td>Account data and request metadata; text/audio in transit only</td></tr>
+  <tr><td>Google (Gemini API)</td><td>Grammar / translation / rewrite / voice processing</td>
+      <td>The text or audio you tap to send</td></tr>
+  <tr><td>Brevo</td><td>Verification / password-reset email</td>
+      <td>Your email address and the sign-in link in the message</td></tr>
+  <tr><td>Google Play</td><td>Pro subscription, if you buy it through Google Play</td>
+      <td>Purchase and entitlement status. Payment is handled by Google;
+          we never receive your card details.</td></tr>
+</table>
+<p>These providers may process data on servers outside Bangladesh.</p>
+
+<h2>9. Retention and deleting your account</h2>
+<ul>
+  <li>Account data and usage counts: kept while your account exists.</li>
+  <li>Request-metadata logs: deleted after 30 days (see §6).</li>
+  <li>Text/audio you send: not stored by us (see §2–3).</li>
+</ul>
+<p>You can delete your account and its associated data in the app
+(Settings or Profile → Delete account), at
+<a href="delete-account.html">delete-account.html</a>, or by emailing
+<a href="mailto:mustafauxedge@gmail.com">mustafauxedge@gmail.com</a> from your
+account email. Deletion removes your account, sign-in credentials, plan
+status, usage counts and logs from our live database right away; residual
+copies in provider backups or security logs expire within 30 days. Data
+already processed by Google under its API terms is subject to Google's
+retention. Uninstalling the app removes on-device data but does not by
+itself delete your account.</p>
+<p><strong>Deleting your Likho account does not cancel a Google Play
+subscription.</strong> If you subscribed to Pro through Google Play, cancel
+it in Google Play → Subscriptions to stop future charges.</p>
+
+<h2>10. Security</h2>
+<p>Data is encrypted in transit (HTTPS/TLS); the app refuses cleartext
+traffic. Passwords and email-link tokens are stored only as hashes. Access
+to production systems is limited to the developer. No system is perfectly
+secure; if a breach affects your data we will notify you as required by
+law.</p>
+
+<h2>11. Children</h2>
+<p>Likho is not directed at children and is intended for users aged 18 and
+over. We do not knowingly collect data from children.</p>
+
+<h2>12. Your rights and contact</h2>
+<p>You may request access to, correction of, or deletion of your personal
+data by emailing
+<a href="mailto:mustafauxedge@gmail.com">mustafauxedge@gmail.com</a>.
+We respond within 30 days.</p>
+
+<h2>13. Changes</h2>
+<p>Changes to this policy will be posted at this URL with a new “last
+updated” date. Material changes will also be announced in the app.</p>
+</body>
+</html>
