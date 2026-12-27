@@ -21,6 +21,18 @@
   .card h3{margin:0 0 6px;font-size:17px}
   .card p{margin:0;color:#43536e}
   .price{background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:18px;margin-top:16px}
+
+  .waitlist{background:#01022d;color:#fff;border-radius:18px;padding:28px 24px;margin-top:36px}
+  .waitlist h2{margin:0 0 6px;color:#fff}
+  .waitlist p{color:#c7d2fe;margin:0 0 18px}
+  .waitlist form{display:grid;gap:12px}
+  .waitlist label{font-weight:700;font-size:14px}
+  .waitlist input,.waitlist select{width:100%;padding:13px 14px;border:1px solid #2b2f6b;border-radius:12px;font:inherit;background:#fff;color:#14213d}
+  .waitlist button{border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(90deg,#087cff,#00b8a9)}
+  .waitlist button:disabled{opacity:.6;cursor:wait}
+  .waitlist .msg{margin:0;min-height:1.4em;color:#a7f3d0}
+  .waitlist .msg.err{color:#fda4af}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   footer{text-align:center;padding:28px 20px 44px;color:#5a6a85}
   a{color:#4338ca}
   footer a{margin:0 10px}
@@ -54,6 +66,53 @@
     <p style="margin:0"><strong>সব লেখার feature সম্পূর্ণ free ও সীমাহীন।</strong>
     শুধু microphone (voice-to-text) Pro — মাসে মাত্র <strong>৳49</strong>।</p>
   </div>
+
+
+  <section class="waitlist" id="waitlist">
+    <h2>সবার আগে ব্যবহার করতে চান?</h2>
+    <p>নাম আর email দিয়ে waitlist-এ থাকুন। Launch-এর আগে আমরা email-এ জানিয়ে দেবো — Play Store closed test-এর tester-ও এখান থেকেই নেওয়া হবে।</p>
+    <form id="waitlistForm" novalidate>
+      <div><label for="wlName">আপনার নাম</label>
+      <input id="wlName" name="name" autocomplete="name" required placeholder="যেমন: Rahim Uddin"></div>
+      <div><label for="wlEmail">Email</label>
+      <input id="wlEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div><label for="wlRole">আপনি কোন category-তে পড়েন?</label>
+      <select id="wlRole" name="role" required>
+        <option value="">বাছুন…</option>
+        <option value="freelancer">Freelancer</option>
+        <option value="student">Student</option>
+        <option value="job_seeker">Job seeker</option>
+        <option value="content_writer">Content writer</option>
+        <option value="office">Office / professional</option>
+        <option value="other">অন্য কিছু</option>
+      </select></div>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" id="wlBtn">Waitlist-এ যোগ দিন</button>
+      <p class="msg" id="wlMsg" role="status"></p>
+    </form>
+  </section>
+<script>
+document.getElementById("waitlistForm").addEventListener("submit",async(e)=>{
+  e.preventDefault();
+  const btn=document.getElementById("wlBtn"),msg=document.getElementById("wlMsg");
+  const data={name:document.getElementById("wlName").value.trim(),
+    email:document.getElementById("wlEmail").value.trim(),
+    role:document.getElementById("wlRole").value,
+    website:e.target.website.value,source:"likho-site"};
+  msg.className="msg";msg.textContent="";
+  if(data.name.length<2||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)||!data.role){
+    msg.className="msg err";msg.textContent="নাম, সঠিক email আর category দিন।";return;}
+  btn.disabled=true;btn.textContent="পাঠানো হচ্ছে…";
+  try{
+    const r=await fetch("https://likho-backend.mustafauxedge.workers.dev/v1/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.message||"সমস্যা হলো — আবার চেষ্টা করুন।");
+    msg.textContent=d.message||"ধন্যবাদ! আপনি waitlist-এ আছেন।";
+    e.target.reset();
+  }catch(err){msg.className="msg err";msg.textContent=err.message;}
+  btn.disabled=false;btn.textContent="Waitlist-এ যোগ দিন";
+});
+</script>
 
   <h2>যোগাযোগ</h2>
   <p>Developer: Mustafa Hussain ·
