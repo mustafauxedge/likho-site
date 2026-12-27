@@ -6,13 +6,15 @@
 <title>লিখো (Likho) — আপনার লেখা, আপনার ভাষা</title>
 <meta name="description" content="লিখো (Likho): যেকোনো চ্যাট বক্সে বাংলা↔English অনুবাদ, grammar, rewrite।">
 <link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;margin:0;color:#111827;background:#eef2ff;line-height:1.65;-webkit-font-smoothing:antialiased}
 header{background:linear-gradient(160deg,#01022d 55%,#0a1466);color:#fff;text-align:center;padding:52px 20px 84px}
-.lockup{display:flex;align-items:center;justify-content:center;gap:14px}
-header img{width:58px;height:58px;border-radius:15px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-h1{font-size:46px;margin:0;line-height:1;letter-spacing:-.5px;font-weight:800}
+/* LOCKED LOGO LOCKUP — do not change: brand mark visual height = Likho cap height, Baloo 2 only. */
+.lockup{--logo-h:42px;display:flex;align-items:center;justify-content:center;gap:12px}
+header img.lockup-mark{height:calc(var(--logo-h)*1.15);width:auto;display:block}
+h1{font-family:"Baloo 2",system-ui,sans-serif;font-size:calc(var(--logo-h)*1.38);margin:0;line-height:.75;letter-spacing:0;font-weight:800;transform:translateY(2px)}
 .tag{color:#c7d2fe;font-size:18px;margin:12px 0 0}
 .dashes{display:flex;gap:6px;justify-content:center;margin-top:18px}.dashes i{width:26px;height:4px;border-radius:99px;display:block}
 main{max-width:760px;margin:-52px auto 0;padding:0 20px 64px;position:relative}
@@ -40,12 +42,12 @@ h2{font-size:22px;margin:34px 0 12px;letter-spacing:-.2px}
 .success h2{font-size:30px}.success p{color:#5a6a85;margin:0 0 18px}.success .note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 footer{text-align:center;padding:28px 20px 44px;color:#5a6a85}a{color:#4338ca}footer a{margin:0 10px}
-@media(max-width:560px){header{padding:40px 16px 76px}h1{font-size:38px}header img{width:50px;height:50px}.waitlist,.intro{padding:24px 20px}}
+@media(max-width:560px){header{padding:40px 16px 76px}.lockup{--logo-h:36px}.waitlist,.intro{padding:24px 20px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="lockup"><img src="icon.png" alt="লিখো (Likho) logo"><h1>Likho</h1></div>
+  <div class="lockup"><img class="lockup-mark" src="brand-mark.png" alt="লিখো (Likho) logo"><h1>Likho</h1></div>
   <p class="tag">আপনার লেখা, আপনার ভাষা।</p>
   <div class="dashes"><i style="background:#ef4444"></i><i style="background:#f97316"></i><i style="background:#facc15"></i><i style="background:#22d3ee"></i><i style="background:#34d399"></i></div>
 </header>
