@@ -21,16 +21,27 @@
   .card h3{margin:0 0 6px;font-size:17px}
   .card p{margin:0;color:#43536e}
 
-  .waitlist{background:#01022d;color:#fff;border-radius:18px;padding:28px 24px;margin-top:36px}
-  .waitlist h2{margin:0 0 6px;color:#fff}
-  .waitlist p{color:#c7d2fe;margin:0 0 18px}
-  .waitlist form{display:grid;gap:12px}
-  .waitlist label{font-weight:700;font-size:14px}
-  .waitlist input,.waitlist select{width:100%;padding:13px 14px;border:1px solid #2b2f6b;border-radius:12px;font:inherit;background:#fff;color:#14213d}
-  .waitlist button{border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(90deg,#087cff,#00b8a9)}
+.waitlist{background:#fff;color:#14213d;border:1px solid #d9dee8;border-radius:24px;padding:32px 28px;margin-top:36px;box-shadow:0 12px 32px rgba(1,2,45,.08)}
+  .waitlist h2{margin:0 0 8px;color:#14213d;font-size:26px;line-height:1.35}
+  .waitlist .lead{color:#5a6a85;margin:0 0 22px}
+  .waitlist form{display:grid;gap:16px}
+  .waitlist label,.waitlist legend{font-weight:700;font-size:15px;display:block;margin-bottom:7px}
+  .waitlist fieldset{border:0;padding:0;margin:0}
+  .waitlist input[type=text],.waitlist input[type=email]{width:100%;padding:14px 16px;border:1px solid #cbd5e1;border-radius:14px;font:inherit;background:#f8fafc;color:#14213d}
+  .waitlist input:focus{outline:2px solid #087cff;border-color:#087cff;background:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:9px 16px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;cursor:pointer;font-weight:600}
+  .chip input:checked+span{background:#01022d;color:#fff;border-color:#01022d}
+  .chip input:focus-visible+span{outline:2px solid #087cff;outline-offset:2px}
+  .waitlist button[type=submit]{border:0;border-radius:999px;padding:16px 20px;font:inherit;font-size:17px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(90deg,#087cff,#00b8a9)}
   .waitlist button:disabled{opacity:.6;cursor:wait}
-  .waitlist .msg{margin:0;min-height:1.4em;color:#a7f3d0}
-  .waitlist .msg.err{color:#fda4af}
+  .waitlist .msg{margin:0;min-height:1.4em;color:#dc2626}
+  .success{text-align:center;padding:18px 0 6px}
+  .success .tick{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:46px;line-height:84px;font-weight:800}
+  .success h2{font-size:30px}
+  .success p{color:#5a6a85;margin:0 0 18px}
+  .success .note{background:#f8fafc;border:1px solid #d9dee8;border-radius:14px;padding:16px;color:#14213d}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   footer{text-align:center;padding:28px 20px 44px;color:#5a6a85}
   a{color:#4338ca}
@@ -40,7 +51,7 @@
 <body>
 <header>
   <img src="icon.png" alt="লিখো (Likho) logo">
-  <h1>লিখো <span lang="en">Likho</span></h1>
+  <h1>Likho</h1>
   <p class="tag">আপনার লেখা, আপনার ভাষা।</p>
 </header>
 <main>
@@ -49,48 +60,54 @@
   নিজের কোনো API key লাগবে না, শুধু sign in করলেই হবে।</p>
 
   <section class="waitlist" id="waitlist">
+    <div id="wlFormWrap">
     <h2>সবার আগে ব্যবহার করতে চান?</h2>
-    <p>নাম আর email দিয়ে waitlist-এ থাকুন। Launch-এর আগে আমরা email-এ জানিয়ে দেবো — Play Store closed test-এর tester-ও এখান থেকেই নেওয়া হবে।</p>
+    <p class="lead">নাম আর email দিয়ে রাখুন। Launch-এর আগে আমরা email-এ জানিয়ে দেবো।</p>
     <form id="waitlistForm" novalidate>
       <div><label for="wlName">আপনার নাম</label>
-      <input id="wlName" name="name" autocomplete="name" required placeholder="যেমন: Rahim Uddin"></div>
+      <input id="wlName" name="name" type="text" autocomplete="name" required placeholder="যেমন: Rahim Uddin"></div>
       <div><label for="wlEmail">Email</label>
       <input id="wlEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-      <div><label for="wlRole">আপনি কোন category-তে পড়েন?</label>
-      <select id="wlRole" name="role" required>
-        <option value="">বাছুন…</option>
-        <option value="freelancer">Freelancer</option>
-        <option value="student">Student</option>
-        <option value="job_seeker">Job seeker</option>
-        <option value="content_writer">Content writer</option>
-        <option value="office">Office / professional</option>
-        <option value="other">অন্য কিছু</option>
-      </select></div>
+      <fieldset><legend>আপনি কোন category-তে পড়েন?</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="role" value="freelancer" checked><span>Freelancer</span></label>
+        <label class="chip"><input type="radio" name="role" value="student"><span>Student</span></label>
+        <label class="chip"><input type="radio" name="role" value="job_seeker"><span>Job seeker</span></label>
+        <label class="chip"><input type="radio" name="role" value="content_writer"><span>Content writer</span></label>
+        <label class="chip"><input type="radio" name="role" value="office"><span>Office</span></label>
+        <label class="chip"><input type="radio" name="role" value="other"><span>অন্য কিছু</span></label>
+      </div></fieldset>
       <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button type="submit" id="wlBtn">Waitlist-এ যোগ দিন</button>
-      <p class="msg" id="wlMsg" role="status"></p>
+      <p class="msg" id="wlMsg" role="alert"></p>
     </form>
+    </div>
+    <div class="success" id="wlSuccess" hidden>
+      <div class="tick">✓</div>
+      <h2>ধন্যবাদ!</h2>
+      <p>আপনি waitlist-এ আছেন।<br>Launch-এর আগে email-এ জানিয়ে দেবো।</p>
+      <div class="note">আপনার email-এই খবর যাবে — spam পাঠানো হবে না।</div>
+    </div>
   </section>
 <script>
 document.getElementById("waitlistForm").addEventListener("submit",async(e)=>{
   e.preventDefault();
   const btn=document.getElementById("wlBtn"),msg=document.getElementById("wlMsg");
+  const role=e.target.querySelector('input[name="role"]:checked');
   const data={name:document.getElementById("wlName").value.trim(),
     email:document.getElementById("wlEmail").value.trim(),
-    role:document.getElementById("wlRole").value,
-    website:e.target.website.value,source:"likho-site"};
-  msg.className="msg";msg.textContent="";
+    role:role?role.value:"",website:e.target.website.value,source:"likho-site"};
+  msg.textContent="";
   if(data.name.length<2||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)||!data.role){
-    msg.className="msg err";msg.textContent="নাম, সঠিক email আর category দিন।";return;}
+    msg.textContent="নাম, সঠিক email আর category দিন।";return;}
   btn.disabled=true;btn.textContent="পাঠানো হচ্ছে…";
   try{
     const r=await fetch("https://likho-backend.mustafauxedge.workers.dev/v1/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
     const d=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(d.message||"সমস্যা হলো — আবার চেষ্টা করুন।");
-    msg.textContent=d.message||"ধন্যবাদ! আপনি waitlist-এ আছেন।";
-    e.target.reset();
-  }catch(err){msg.className="msg err";msg.textContent=err.message;}
-  btn.disabled=false;btn.textContent="Waitlist-এ যোগ দিন";
+    document.getElementById("wlFormWrap").hidden=true;
+    document.getElementById("wlSuccess").hidden=false;
+  }catch(err){msg.textContent=err.message;btn.disabled=false;btn.textContent="Waitlist-এ যোগ দিন";}
 });
 </script>
 
